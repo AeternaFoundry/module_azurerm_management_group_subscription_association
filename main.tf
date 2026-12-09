@@ -3,5 +3,14 @@ resource "azurerm_management_group_subscription_association" "management_group_s
 
   management_group_id = each.value.management_group_id
   subscription_id     = each.value.subscription_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
